@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guitar TAB Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🎸 Guitar TAB Studio</h1>
+
+<div class="panel">
+  <h2>1. Project Library</h2>
+
+  <input id="projectName" placeholder="Project name">
+
+  <div class="row">
+    <button onclick="saveProject()">Save Project</button>
+    <button onclick="loadProject()">Load Project</button>
+    <button onclick="deleteProject()">Delete Project</button>
+  </div>
+
+  <select id="projectList"></select>
+</div>
+
+<div class="panel">
+  <h2>2. Audio Player</h2>
+  <input type="file" id="audioUpload" accept="audio/*">
+  <audio id="audioPlayer" controls></audio>
+
+  <div class="row">
+    <button onclick="setSpeed(0.5)">0.5x</button>
+    <button onclick="setSpeed(0.75)">0.75x</button>
+    <button onclick="setSpeed(1)">1x</button>
+    <button onclick="skipTime(-5)">-5s</button>
+    <button onclick="skipTime(5)">+5s</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>3. Song Info</h2>
+  <input id="songTitle" placeholder="Song title">
+  <input id="artist" placeholder="Artist">
+</div>
+
+<div class="panel">
+  <h2>4. Note Settings</h2>
+
+  <p>Duration</p>
+  <div class="row">
+    <button class="duration active" onclick="selectDuration('s', this)">16th</button>
+    <button class="duration" onclick="selectDuration('e', this)">8th</button>
+    <button class="duration" onclick="selectDuration('q', this)">Quarter</button>
+    <button class="duration" onclick="selectDuration('h', this)">Half</button>
+    <button class="duration" onclick="selectDuration('w', this)">Whole</button>
+    <button class="duration" onclick="selectDuration('dq', this)">Dotted Q</button>
+    <button class="duration" onclick="selectDuration('de', this)">Dotted 8th</button>
+    <button class="duration" onclick="selectDuration('t', this)">Triplet</button>
+  </div>
+
+  <p>Technique</p>
+  <div class="row">
+    <button class="tech active" onclick="selectTechnique('', this)">Normal</button>
+    <button class="tech" onclick="selectTechnique('/', this)">Slide /</button>
+    <button class="tech" onclick="selectTechnique('h', this)">Hammer h</button>
+    <button class="tech" onclick="selectTechnique('p', this)">Pull p</button>
+    <button class="tech" onclick="selectTechnique('b', this)">Bend b</button>
+    <button class="tech" onclick="selectTechnique('~', this)">Vibrato ~</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>5. Live Guitar Detector</h2>
+
+  <button onclick="startListening()">🎤 Detect Note</button>
+  <button onclick="stopListening()">Stop</button>
+
+  <h3>Detected: <span id="detectedNote">--</span></h3>
+  <p id="status">Tap a fret below, or detect a note.</p>
+
+  <h3>Recommended Positions</h3>
+  <div id="suggestions"></div>
+
+  <h3>Recent Notes</h3>
+  <div id="recentNotes"></div>
+</div>
+
+<div class="panel">
+  <h2>6. Virtual Fretboard</h2>
+  <p>Choose duration/technique, then tap a fret.</p>
+  <div id="fretboard"></div>
+</div>
+
+<div class="panel">
+  <h2>7. TAB Controls</h2>
+  <div class="row">
+    <button onclick="addBar()">Add Bar</button>
+    <button onclick="addRest()">Rest</button>
+    <button onclick="undo()">Undo</button>
+    <button onclick="clearTab()">Clear</button>
+    <button onclick="copyTab()">Copy</button>
+    <button onclick="downloadTab()">Download</button>
+  </div>
+</div>
+
+<pre id="output"></pre>
+
+<script src="script.js"></script>
+</body>
+</html>

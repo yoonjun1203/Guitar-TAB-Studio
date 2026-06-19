@@ -1,0 +1,169 @@
+body {
+  background: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+h1 {
+  color: gold;
+  text-align: center;
+}
+
+.panel {
+  background: #1c1c1c;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+audio {
+  width: 100%;
+  margin-top: 12px;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 18px;
+  background: gold;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffd966;
+}
+
+button.active {
+  background: white;
+  outline: 3px solid gold;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+#projectList {
+  margin-top: 12px;
+  background: white;
+  color: black;
+}
+
+#detectedNote {
+  color: gold;
+  font-weight: bold;
+  font-size: 28px;
+}
+
+#status {
+  color: #ccc;
+}
+
+.suggestion-card {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  padding: 10px;
+  border-radius: 12px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+.suggestion-card.best {
+  background: gold;
+  color: black;
+}
+
+.suggestion-title {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.suggestion-score {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.recent-note {
+  display: inline-block;
+  background: white;
+  color: black;
+  padding: 7px 11px;
+  margin: 5px;
+  border-radius: 14px;
+  font-weight: bold;
+}
+
+#fretboard {
+  overflow-x: auto;
+  background: #0b0b0b;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.string-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 7px;
+}
+
+.string-label {
+  width: 28px;
+  color: gold;
+  font-weight: bold;
+}
+
+.fret {
+  width: 38px;
+  height: 30px;
+  border: 1px solid #555;
+  background: #222;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.fret:hover {
+  background: gold;
+  color: black;
+}
+
+.highlight {
+  background: #ffd700 !important;
+  color: black !important;
+}
+
+.best-highlight {
+  background: #ff8c00 !important;
+  color: black !important;
+  font-weight: bold;
+}
+
+#output {
+  background: white;
+  color: black;
+  padding: 24px;
+  border-radius: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 20px;
+  line-height: 1.5;
+  white-space: pre;
+  overflow-x: auto;
+}
